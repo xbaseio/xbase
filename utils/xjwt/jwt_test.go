@@ -5,27 +5,27 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dobyte/jwt"
+	"github.com/xbaseio/xbase/utils/xjwt"
 )
 
 var (
-	auth    *jwt.JWT
-	payload jwt.Payload
+	auth    *xjwt.JWT
+	payload xjwt.Payload
 )
 
 func init() {
-	auth, _ = jwt.NewJWT(
-		jwt.WithIssuer("backend"),
-		jwt.WithSignAlgorithm(jwt.HS256),
-		jwt.WithSecretKey("secret"),
-		jwt.WithValidDuration(3600),
-		jwt.WithLookupLocations("header:Authorization"),
-		jwt.WithIdentityKey("uid"),
+	auth, _ = xjwt.NewJWT(
+		xjwt.WithIssuer("backend"),
+		xjwt.WithSignAlgorithm(xjwt.HS256),
+		xjwt.WithSecretKey("secret"),
+		xjwt.WithValidDuration(3600),
+		xjwt.WithLookupLocations("header:Authorization"),
+		xjwt.WithIdentityKey("uid"),
 	)
 
-	payload = jwt.Payload{
+	payload = xjwt.Payload{
 		"uid":     1,
-		"account": "fuxiao",
+		"account": "xbase",
 	}
 }
 

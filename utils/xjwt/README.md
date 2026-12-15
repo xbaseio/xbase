@@ -13,25 +13,25 @@ package main
 import (
 	"fmt"
 	"log"
-	"github.com/dobyte/jwt"
+	"github.com/xbaseio/xbase/utils/xjwt"
 )
 
 func main() {
-	auth, err := jwt.NewJWT(
-		jwt.WithIssuer("backend"),
-		jwt.WithSignAlgorithm(jwt.HS256),
-		jwt.WithSecretKey("secret"),
-		jwt.WithValidDuration(3600),
-		jwt.WithLookupLocations("header:Authorization"),
-		jwt.WithIdentityKey("uid"),
+	auth, err := xjwt.NewJWT(
+		xjwt.WithIssuer("backend"),
+		xjwt.WithSignAlgorithm(xjwt.HS256),
+		xjwt.WithSecretKey("secret"),
+		xjwt.WithValidDuration(3600),
+		xjwt.WithLookupLocations("header:Authorization"),
+		xjwt.WithIdentityKey("uid"),
 	)
 	if err != nil {
-		log.Fatal("create jwt instance failed:" + err.Error())
+		log.Fatal("create xjwt instance failed:" + err.Error())
     }
 
-	token, err := auth.GenerateToken(jwt.Payload{
+	token, err := auth.GenerateToken(xjwt.Payload{
 		"uid":     1,
-		"account": "fuxiao",
+		"account": "xbase",
 	})
 	if err != nil {
 		log.Fatal("Generate token failed:" + err.Error())
